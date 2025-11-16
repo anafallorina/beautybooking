@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beauty Booking Studio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- ================================
+         🌸 EMBEDDED CSS STYLE
+       ================================ -->
+  <style>
+    :root {
+      --pink: #f8c8dc;
+      --pink-light: #ffe7f3;
+      --purple: #c8a4ff;
+      --text-dark: #333;
+      --text-light: #555;
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: var(--pink-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: white;
+      padding: 15px 40px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--purple);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--purple);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 60px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      color: var(--purple);
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      max-width: 450px;
+      margin: 15px 0;
+      font-size: 1rem;
+      color: var(--text-light);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-primary {
+      background: var(--purple);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #b38aff;
+    }
+
+    .btn-ghost {
+      background: white;
+      border: 2px solid var(--purple);
+      color: var(--purple);
+    }
+
+    .btn-ghost:hover {
+      background: var(--purple);
+      color: white;
+    }
+
+    /* SERVICES */
+    .section-header {
+      text-align: center;
+      margin: 40px 0 20px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0 40px 40px;
+    }
+
+    .service-card {
+      background: white;
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--purple);
+    }
+
+    .service-meta {
+      margin: 10px 0;
+      font-weight: 600;
+    }
+
+    /* FORM */
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      padding: 0 40px 40px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      padding: 10px;
+      border-radius: var(--radius);
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+    }
+
+    .booking-actions {
+      grid-column: 1 / 3;
+      text-align: center;
+    }
+
+    /* BOOKINGS TABLE */
+    .bookings-table-wrap {
+      padding: 20px 40px 40px;
+    }
+
+    table {
+      width: 100%;
+      background: white;
+      border-collapse: collapse;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: center;
+    }
+
+    th {
+      background: var(--pink);
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+    }
+
+    .contact-info h3 {
+      color: var(--purple);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER / NAV -->
+  <header class="site-header">
+    <nav class="nav">
+      <div class="logo">
+        <i class="fa-solid fa-wand-sparkles"></i>
+        Beauty Booking Studio
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#booking">Book Now</a></li>
+        <li><a href="#bookings-list">Bookings</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero">
+      <div class="hero-text">
+        <h1>Book Your Glam Session Online</h1>
+        <p class="hero-subtitle">
+          Soft glam, full glam, hair, and nails – book your appointment in a few clicks.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Book an Appointment</a>
+          <a href="#services" class="btn btn-ghost">View Services</a>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="hero-visual">
+          <p>✨ Your beauty, your schedule.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="section-header">
+        <h2>Services</h2>
+        <p>Choose a glam package that fits your event.</p>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card" data-service="Full Glam Makeup">
+          <h3 class="service-name">Full Glam Makeup</h3>
+          <p>Bold, photo-ready glam perfect for events.</p>
+          <p class="service-meta">₱1,200 • 90 mins</p>
+          <button class="btn btn-primary select-service">Select</button>
+        </article>
+
+        <article class="service-card" data-service="Soft Glam Makeup">
+          <h3 class="service-name">Soft Glam Makeup</h3>
+          <p>Natural glam perfect for dates and daytime events.</p>
+          <p class="service-meta">₱900 • 60 mins</p>
+          <button class="btn btn-primary select-service">Select</button>
+        </article>
+
+        <article class="service-card" data-service="Hair Styling">
+          <h3 class="service-name">Hair Styling</h3>
+          <p>Curls, waves, and soft styles.</p>
+          <p class="service-meta">₱700 • 45 mins</p>
+          <button class="btn btn-primary select-service">Select</button>
+        </article>
+
+        <article class="service-card" data-service="Nail Art & Manicure">
+          <h3 class="service-name">Nail Art & Manicure</h3>
+          <p>Simple nail art with glossy finish.</p>
+          <p class="service-meta">₱600 • 60 mins</p>
+          <button class="btn btn-primary select-service">Select</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section id="booking">
+      <div class="section-header">
+        <h2>Book an Appointment</h2>
+      </div>
+
+      <form id="booking-form" class="booking-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="client-name" required>
+        </div>
+
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input type="text" id="client-contact" required>
+        </div>
+
+        <div class="form-group">
+          <label>Email (optional)</label>
+          <input type="email" id="client-email">
+        </div>
+
+        <div class="form-group">
+          <label>Service</label>
+          <select id="service-select" required>
+            <option value="">Select a service</option>
+            <option>Full Glam Makeup</option>
+            <option>Soft Glam Makeup</option>
+            <option>Hair Styling</option>
+            <option>Nail Art & Manicure</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="booking-date" required>
+        </div>
+
+        <div class="form-group">
+          <label>Time</label>
+          <input type="time" id="booking-time" required>
+        </div>
+
+        <div class="form-group" style="grid-column: 1 / 3;">
+          <label>Notes</label>
+          <textarea id="booking-notes" rows="3"></textarea>
+        </div>
+
+        <div class="booking-actions">
+          <button type="submit" class="btn btn-primary">Submit Booking</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- BOOKINGS TABLE -->
+    <section id="bookings-list">
+      <div class="section-header">
+        <h2>Upcoming Bookings</h2>
+      </div>
+
+      <div class="bookings-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Service</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="bookings-table-body">
+            <tr>
+              <td colspan="5">No bookings yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <h2>Contact</h2>
+      </div>
+
+      <div class="contact-grid">
+        <div>
+          <h3>Direct Contact</h3>
+          <p><strong>Instagram:</strong> @yourbeautystudio</p>
+          <p><strong>Email:</strong> youremail@example.com</p>
+          <p><strong>Location:</strong> Philippines</p>
+        </div>
+
+        <form>
+          <div class="form-group">
+            <label>Name</label>
+            <input type="text" required>
+          </div>
+
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="3" required></textarea>
+          </div>
+
+          <button class="btn btn-primary">Send</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2025 Beauty Booking Studio
+  </footer>
+
+  <!-- ================================
+         🌸 EMBEDDED JAVASCRIPT
+       ================================ -->
+  <script>
+    const selectButtons = document.querySelectorAll(".select-service");
+    const serviceSelect = document.getElementById("service-select");
+
+    // Autofill service when user clicks "Select"
+    selectButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const service = btn.closest(".service-card").dataset.service;
+        serviceSelect.value = service;
+        window.location.href = "#booking";
+      });
+    });
+
+    // Handle booking submission
+    const bookingForm = document.getElementById("booking-form");
+    const tableBody = document.getElementById("bookings-table-body");
+
+    bookingForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      let name = document.getElementById("client-name").value;
+      let service = serviceSelect.value;
+      let date = document.getElementById("booking-date").value;
+      let time = document.getElementById("booking-time").value;
+
+      let newRow = `
+        <tr>
+          <td>${name}</td>
+          <td>${service}</td>
+          <td>${date}</td>
+          <td>${time}</td>
+          <td>Pending</td>
+        </tr>
+      `;
+
+      // Remove "no bookings" row
+      if (tableBody.children[0].children[0].colSpan === 5) {
+        tableBody.innerHTML = "";
+      }
+
+      tableBody.innerHTML += newRow;
+      bookingForm.reset();
+      alert("Booking Submitted!");
+    });
+  </script>
+</body>
+</html>
